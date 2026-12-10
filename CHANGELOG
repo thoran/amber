@@ -1,0 +1,27 @@
+# amber/CHANGELOG
+
+## 20261210
+
+0.2.0: /AmberElectric/Amber/, AmberElectric remaining as an alias.
+
+1. /AmberElectric/Amber/: The service's own name, under which it offers more than electricity retailing.
+2. + AmberElectric: An alias of Amber, so as code written against 0.1.0 still runs.
+3. /lib/AmberElectric.rb/lib/Amber.rb/, /lib/AmberElectric/lib/Amber/
+4. ~ lib/Amber.rb: The date and version lines are gone, the CHANGELOG holding the version.
+5. + CHANGELOG
+
+## 20230617
+
+0.1.0: Sites and current prices are returned as AmberElectric::Site and AmberElectric::CurrentPrice objects, rather than as parsed JSON.
+
+1. + AmberElectric::Site: .all(client: nil, api_token:)
+2. + AmberElectric::Site::Channel
+3. + AmberElectric::CurrentPrice: .all(client: nil, api_token:, site_id:, nxt: nil, previous: nil, resolution: nil)
+4. ~ AmberElectric#sites, #prices_current: Each returns objects, by way of Site.all and CurrentPrice.all.
+
+## 20230615, 16
+
+0.0.0: A client for Amber Electric's API: a customer's sites, and the current prices at a site.
+
+1. + AmberElectric: initialize(api_token:), sites(), prices_current(site_id:, nxt: nil, previous: nil, resolution: nil).
+2. + AmberElectric::Client: sites(), prices_current(), on http.rb, sending the token as a bearer token.

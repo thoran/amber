@@ -1,11 +1,11 @@
-# AmberElectric/Client.rb
-# AmberElectric::Client
+# Amber/Client.rb
+# Amber::Client
 
 gem 'http.rb'
 require 'http.rb'
 require 'json'
 
-class AmberElectric
+class Amber
   class Client
 
     API_HOST = 'api.amber.com.au'

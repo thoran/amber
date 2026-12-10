@@ -1,9 +1,9 @@
-# AmberElectric/Site.rb
-# AmberElectric::Site
+# Amber/Site.rb
+# Amber::Site
 
 require 'date'
 
-class AmberElectric
+class Amber
   class Site
 
     class Channel

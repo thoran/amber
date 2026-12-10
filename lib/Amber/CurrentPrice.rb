@@ -1,9 +1,9 @@
-# AmberElectric/CurrentPrice.rb
-# AmberElectric::CurrentPrice
+# Amber/CurrentPrice.rb
+# Amber::CurrentPrice
 
 require 'date'
 
-class AmberElectric
+class Amber
   class CurrentPrice
     @list = []
 
