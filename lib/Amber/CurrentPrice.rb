@@ -5,8 +5,6 @@ require 'date'
 
 class Amber
   class CurrentPrice
-    @list = []
-
     class << self
       def all(client: nil, api_token:, site_id:, nxt: nil, previous: nil, resolution: nil)
         load(client: client, api_token: api_token, site_id: site_id, nxt: nxt, previous: previous, resolution: resolution)
@@ -16,8 +14,8 @@ class Amber
 
       def load(client: nil, api_token:, site_id:, nxt: nil, previous: nil, resolution: nil)
         client ||= Client.new(api_token: api_token)
-        client.prices_current(site_id: site_id, nxt: nxt, previous: previous, resolution: resolution).each do |current_price|
-          @list << self.new(
+        client.prices_current(site_id: site_id, nxt: nxt, previous: previous, resolution: resolution).collect do |current_price|
+          self.new(
             type: current_price['type'],
             date: current_price['date'],
             duration: current_price['duration'],
@@ -33,7 +31,6 @@ class Amber
             estimate: current_price['estimate']
           )
         end
-        @list
       end
     end # class << self
 

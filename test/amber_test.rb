@@ -5,14 +5,10 @@ require_relative './helper'
 describe Amber do
   let(:amber){Amber.new(api_token: api_token)}
 
-  before do
-    empty_class_level_lists
-  end
-
   describe "#sites" do
     it "returns the sites as Sites" do
       stub_sites
-      _(amber.sites.collect(&:id)).must_equal([site_id])
+      _(amber.sites.collect(&:id)).must_equal([site_id, '01J000000000000000000SITE2'])
     end
   end
 

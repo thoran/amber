@@ -7,18 +7,15 @@ class Amber
   class Site
 
     class Channel
-      @list = []
-
       class << self
         def load(channels)
-          channels.each do |channel|
-            @list << self.new(
+          channels.collect do |channel|
+            self.new(
               identifier: channel['identifier'],
               type: channel['type'],
               tariff: channel['tariff']
             )
           end
-          @list
         end
       end # class << self
 
@@ -34,8 +31,6 @@ class Amber
       end
     end
 
-    @list = []
-
     class << self
       def all(client: nil, api_token:)
         load(client: client, api_token: api_token)
@@ -45,8 +40,8 @@ class Amber
     
       def load(client: nil, api_token:)
         client ||= Client.new(api_token: api_token)
-        client.sites.each do |site|
-          @list << self.new(
+        client.sites.collect do |site|
+          self.new(
             id: site['id'],
             nmi: site['nmi'],
             channels: Channel.load(site['channels']),
@@ -55,7 +50,6 @@ class Amber
             active_from: site['activeFrom']
           )
         end
-        @list
       end
     end # class << self
 

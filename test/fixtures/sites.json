@@ -9,5 +9,15 @@
     "network": "Jemena",
     "status": "active",
     "activeFrom": "2023-01-01"
+  },
+  {
+    "id": "01J000000000000000000SITE2",
+    "nmi": "0000000001",
+    "channels": [
+      {"identifier": "E1", "type": "general", "tariff": "GD1"}
+    ],
+    "network": "Ausgrid",
+    "status": "closed",
+    "activeFrom": "2022-07-01"
   }
 ]

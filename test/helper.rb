@@ -43,8 +43,3 @@ def stub_prices_current(query: {})
     .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})
     .to_return(body: fixture('current_prices'))
 end
-
-# Site, Site::Channel and CurrentPrice keep what they load at class level, so each test starts them empty.
-def empty_class_level_lists
-  [Amber::Site, Amber::Site::Channel, Amber::CurrentPrice].each{|klass| klass.instance_variable_set(:@list, [])}
-end

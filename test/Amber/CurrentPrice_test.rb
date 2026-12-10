@@ -4,7 +4,6 @@ require_relative '../helper'
 
 describe Amber::CurrentPrice do
   before do
-    empty_class_level_lists
     stub_prices_current
   end
 
@@ -13,6 +12,11 @@ describe Amber::CurrentPrice do
 
     it "returns a CurrentPrice for each interval" do
       _(Amber::CurrentPrice.all(api_token: api_token, site_id: site_id).collect(&:class)).must_equal([Amber::CurrentPrice])
+    end
+
+    it "returns only the prices it loaded, however often it's called" do
+      Amber::CurrentPrice.all(api_token: api_token, site_id: site_id)
+      _(Amber::CurrentPrice.all(api_token: api_token, site_id: site_id).size).must_equal(1)
     end
 
     it "takes the interval's fields" do

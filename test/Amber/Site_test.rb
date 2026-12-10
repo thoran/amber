@@ -4,7 +4,6 @@ require_relative '../helper'
 
 describe Amber::Site do
   before do
-    empty_class_level_lists
     stub_sites
   end
 
@@ -12,7 +11,17 @@ describe Amber::Site do
     let(:site){Amber::Site.all(api_token: api_token).first}
 
     it "returns a Site for each site" do
-      _(Amber::Site.all(api_token: api_token).collect(&:class)).must_equal([Amber::Site])
+      _(Amber::Site.all(api_token: api_token).collect(&:class)).must_equal([Amber::Site, Amber::Site])
+    end
+
+    it "returns only the sites it loaded, however often it's called" do
+      Amber::Site.all(api_token: api_token)
+      _(Amber::Site.all(api_token: api_token).collect(&:id)).must_equal([site_id, '01J000000000000000000SITE2'])
+    end
+
+    it "gives each site only its own channels" do
+      sites = Amber::Site.all(api_token: api_token)
+      _(sites.collect{|site| site.channels.collect(&:tariff)}).must_equal([%w{A100 A100}, %w{GD1}])
     end
 
     it "takes the site's fields" do

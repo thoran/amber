@@ -2,6 +2,16 @@
 
 ## 20261210
 
+0.3.1: ~ Site.all, CurrentPrice.all: Each call returns a fresh set of results.
+
+1. ~ Amber::Site.all, Amber::Site::Channel.load, Amber::CurrentPrice.all: Each returns what it loaded, rather than adding it to a list kept at class level.
+2. ~ test/fixtures/sites.json: A second site, with a channel of its own.
+3. ~ test/helper.rb: - empty_class_level_lists
+4. ~ test/Amber/Site_test.rb, test/Amber/CurrentPrice_test.rb: Calling .all again, and each site's channels, are tested.
+5. ~ test/amber_test.rb: Both sites are expected.
+6. ~ TODO: - The class-level lists.
+7. ~ Amber::VERSION: /0.3.0/0.3.1/
+
 0.3.0: Packaged as the gem amber.rb.
 
 1. + amber.rb.gemspec: The only gemspec, `amber` being taken on rubygems. Ruby >= 3.2, as http.rb 1.7.0 requires.
