@@ -1,0 +1,9 @@
+# TODO
+
+1. Make Site.all, Site::Channel.load and CurrentPrice.all return only what each call loaded, rather than adding it to a list kept at class level, which gives every site every site's channels and every call what the calls before it returned.
+2. Take the fields the API gives which Site and CurrentPrice don't yet: a site's closedOn and intervalLength, and a price's tariffInformation, range and advancedPrice.
+3. + Amber::Client#prices, for prices over a range of dates.
+4. + Amber::Client#usage
+5. + Amber::Client#renewables
+6. Raise an error of the library's own where a request fails, rather than parsing whatever body comes back.
+7. Take arguments as bitget 0.9.0's Bitget::V2::Client does: keywords with setters, a block yielding the client, and every missing argument named at once by validate_args.

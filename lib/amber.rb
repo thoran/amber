@@ -1,9 +1,10 @@
-# Amber.rb
+# amber.rb
 # Amber
 
 require_relative 'Amber/Client'
 require_relative 'Amber/Site'
 require_relative 'Amber/CurrentPrice'
+require_relative 'Amber/VERSION'
 
 class Amber
   def initialize(api_token:)

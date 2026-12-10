@@ -1,0 +1,13 @@
+[
+  {
+    "id": "01J0000000000000000000SITE",
+    "nmi": "0000000000",
+    "channels": [
+      {"identifier": "E1", "type": "general", "tariff": "A100"},
+      {"identifier": "B1", "type": "feedIn", "tariff": "A100"}
+    ],
+    "network": "Jemena",
+    "status": "active",
+    "activeFrom": "2023-01-01"
+  }
+]

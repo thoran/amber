@@ -1,0 +1,102 @@
+# amber.rb
+
+## Description
+
+Access the Amber API with Ruby: a customer's sites, with their channels, and the current prices at a site, each as an object.
+
+## Installation
+
+Add this line to your application's Gemfile:
+
+```ruby
+gem 'amber.rb'
+```
+
+And then execute:
+
+```bash
+$ bundle
+```
+
+Or install it yourself as:
+
+```bash
+$ gem install amber.rb
+```
+
+## Usage
+
+### Setup
+
+An API token is made on Amber's developer page, https://app.amber.com.au/developers.
+
+```ruby
+require 'amber'
+
+amber = Amber.new(api_token: 'psk_...')
+```
+
+### Sites
+
+```ruby
+sites = amber.sites
+site = sites.first
+site.id           # => "01J..."
+site.nmi          # => "..."
+site.network      # => "Jemena"
+site.status       # => "active"
+site.active_from  # => #<Date: 2023-01-01>
+site.channels.collect(&:identifier)  # => ["E1", "B1"]
+```
+
+### Current prices
+
+```ruby
+current_prices = amber.prices_current(site_id: site.id)
+current_price = current_prices.first
+current_price.per_kwh       # => 31.47
+current_price.spot_per_kwh  # => 12.06
+current_price.renewables    # => 24.5
+current_price.descriptor    # => "neutral"
+current_price.start_time    # => #<DateTime: 2023-06-17T09:30:01+00:00>
+```
+
+The intervals either side of the current one are asked for with `nxt:` (sent as `next`) and `previous:`, and their length in minutes with `resolution:`:
+
+```ruby
+amber.prices_current(site_id: site.id, nxt: 2, previous: 1, resolution: 30)
+```
+
+### The client
+
+`Amber::Client` returns the parsed JSON instead:
+
+```ruby
+client = Amber::Client.new(api_token: 'psk_...')
+client.sites
+client.prices_current(site_id: site.id)
+```
+
+### AmberElectric
+
+Before 0.2.0 the class was AmberElectric, which remains as an alias of Amber.
+
+## Testing
+
+```bash
+$ rake
+```
+
+The tests stub the API with fixtures written by hand, so no token is needed.
+
+## License
+
+MIT License. See LICENSE file for details.
+
+## Contributing
+
+1. Fork it ( https://github.com/thoran/amber/fork )
+2. Create your feature branch (`git checkout -b my-new-feature`)
+3. Commit your changes (`git commit -am 'Add some feature'`)
+4. Push to the branch (`git push origin my-new-feature`)
+5. Create a new pull request

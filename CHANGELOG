@@ -2,6 +2,16 @@
 
 ## 20261210
 
+0.3.0: Packaged as the gem amber.rb.
+
+1. + amber.rb.gemspec: The only gemspec, `amber` being taken on rubygems. Ruby >= 3.2, as http.rb 1.7.0 requires.
+2. /lib/Amber.rb/lib/amber.rb/: So as `require 'amber'` loads it.
+3. ~ lib/amber.rb: Requires Amber/VERSION.
+4. + Amber::VERSION
+5. + test/helper.rb, test/gemspec_test.rb, test/amber_test.rb, test/Amber/Client_test.rb, test/Amber/Site_test.rb, test/Amber/CurrentPrice_test.rb, test/Amber/VERSION_test.rb
+6. + test/fixtures/sites.json, test/fixtures/current_prices.json: Written by hand rather than recorded, so as no customer's site or meter is published.
+7. + Gemfile, Rakefile, README.md, LICENSE, TODO
+
 0.2.0: /AmberElectric/Amber/, AmberElectric remaining as an alias.
 
 1. /AmberElectric/Amber/: The service's own name, under which it offers more than electricity retailing.

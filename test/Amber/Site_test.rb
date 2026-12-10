@@ -1,0 +1,40 @@
+# test/Amber/Site_test.rb
+
+require_relative '../helper'
+
+describe Amber::Site do
+  before do
+    empty_class_level_lists
+    stub_sites
+  end
+
+  describe ".all" do
+    let(:site){Amber::Site.all(api_token: api_token).first}
+
+    it "returns a Site for each site" do
+      _(Amber::Site.all(api_token: api_token).collect(&:class)).must_equal([Amber::Site])
+    end
+
+    it "takes the site's fields" do
+      _(site.id).must_equal(site_id)
+      _(site.nmi).must_equal('0000000000')
+      _(site.network).must_equal('Jemena')
+      _(site.status).must_equal('active')
+    end
+
+    it "parses activeFrom as a Date" do
+      _(site.active_from).must_equal(Date.new(2023, 1, 1))
+    end
+
+    it "returns the site's channels as Site::Channels" do
+      _(site.channels.collect(&:identifier)).must_equal(%w{E1 B1})
+      _(site.channels.collect(&:type)).must_equal(%w{general feedIn})
+      _(site.channels.collect(&:tariff)).must_equal(%w{A100 A100})
+    end
+
+    it "uses the client given, rather than making one" do
+      client = Amber::Client.new(api_token: api_token)
+      _(Amber::Site.all(client: client, api_token: nil).first.id).must_equal(site_id)
+    end
+  end
+end
