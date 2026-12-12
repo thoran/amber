@@ -36,6 +36,17 @@ require 'amber'
 amber = Amber.new(api_token: 'psk_...')
 ```
 
+The token can be given by a setter, or in a block yielding the Amber, instead:
+
+```ruby
+amber = Amber.new
+amber.api_token = 'psk_...'
+
+amber = Amber.new{|a| a.api_token = 'psk_...'}
+```
+
+A request made without a token raises an ArgumentError naming it: `api_token is missing.`
+
 ### Sites
 
 ```ruby
@@ -75,6 +86,21 @@ amber.prices_current(site_id: site.id, nxt: 2, previous: 1, resolution: 30)
 client = Amber::Client.new(api_token: 'psk_...')
 client.sites
 client.prices_current(site_id: site.id)
+```
+
+It takes its token in the same ways as Amber does. `Amber::Site.all` and `Amber::CurrentPrice.all` take either a client, as `client:`, or a token, as `api_token:`.
+
+### Errors
+
+A request which fails raises `Amber::Error`, carrying the status as `code` and the response's `body`, with the status's reason phrase as the message:
+
+```ruby
+begin
+  amber.sites
+rescue Amber::Error => e
+  e.code     # => "401"
+  e.message  # => "Unauthorized"
+end
 ```
 
 ### AmberElectric

@@ -25,6 +25,27 @@ describe Amber do
     end
   end
 
+  describe "#api_token" do
+    it "is taken by a setter, and used by every request after" do
+      stub_sites
+      amber = Amber.new(api_token: 'an-old-token')
+      amber.api_token = api_token
+      _(amber.api_token).must_equal(api_token)
+      _(amber.sites.size).must_equal(2)
+    end
+
+    it "is taken by a block yielding the Amber" do
+      stub_sites
+      amber = Amber.new{|a| a.api_token = api_token}
+      _(amber.sites.size).must_equal(2)
+    end
+
+    it "is named as missing when a request is made without it" do
+      error = _{Amber.new.sites}.must_raise(ArgumentError)
+      _(error.message).must_equal('api_token is missing.')
+    end
+  end
+
   describe "AmberElectric" do
     it "is Amber, under its name before 0.2.0" do
       _(AmberElectric).must_be_same_as(Amber)

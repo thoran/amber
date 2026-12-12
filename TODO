@@ -4,5 +4,4 @@
 2. + Amber::Client#prices, for prices over a range of dates.
 3. + Amber::Client#usage
 4. + Amber::Client#renewables
-5. Raise an error of the library's own where a request fails, rather than parsing whatever body comes back.
-6. Take arguments as bitget 0.9.0's Bitget::V2::Client does: keywords with setters, a block yielding the client, and every missing argument named at once by validate_args.
+5. Process responses as Eodhd 0.21.0's Eodhd::Client does: get, do_request and handle_response, taking logger: and logging requests and responses.

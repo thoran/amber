@@ -43,7 +43,7 @@ describe Amber::Site do
 
     it "uses the client given, rather than making one" do
       client = Amber::Client.new(api_token: api_token)
-      _(Amber::Site.all(client: client, api_token: nil).first.id).must_equal(site_id)
+      _(Amber::Site.all(client: client).first.id).must_equal(site_id)
     end
   end
 end

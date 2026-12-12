@@ -1,5 +1,23 @@
 # amber/CHANGELOG
 
+## 20261212
+
+0.4.0: The token is taken by setter or block, a missing one is named, and a failed request raises Amber::Error.
+
+1. + Amber::Error: A RuntimeError, with #code, #body, and the status's reason phrase as the message.
+2. ~ Amber::Client: + #api_token, #api_token=. initialize() takes api_token: as optional and yields the client to a block.
+3. ~ Amber::Client#do_request: A failed request raises Amber::Error, rather than parsing whatever body came back; a missing token raises an ArgumentError, by validate_args, taken from webaccount 0.10.0; - headers:.
+4. ~ Amber: + #api_token, #api_token=. initialize() takes api_token: as optional and yields the Amber to a block.
+5. ~ Amber::Site.all, Amber::CurrentPrice.all: api_token: is optional, where client: is given.
+6. ~ test/helper.rb: + stub_sites_failing
+7. ~ test/Amber/Client_test.rb: + tests for the setter, the block, the missing token and failed requests.
+8. ~ test/amber_test.rb: + tests for the setter, the block and the missing token.
+9. ~ test/Amber/CurrentPrice_test.rb: + a test for the client given.
+10. ~ test/Amber/Site_test.rb: The client given is passed without api_token:.
+11. ~ README.md: + Errors, and the setter and the block.
+12. ~ TODO: - The error of the library's own, and taking arguments as bitget 0.9.0 does; + processing responses as Eodhd does, with logging.
+13. ~ Amber::VERSION: /0.3.1/0.4.0/
+
 ## 20261210
 
 0.3.1: ~ Site.all, CurrentPrice.all: Each call returns a fresh set of results.

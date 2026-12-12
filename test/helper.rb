@@ -38,6 +38,11 @@ def stub_sites
     .to_return(body: fixture('sites'))
 end
 
+def stub_sites_failing(status:, body:)
+  stub_request(:get, 'https://api.amber.com.au/v1/sites')
+    .to_return(status: status, body: body)
+end
+
 def stub_prices_current(query: {})
   stub_request(:get, "https://api.amber.com.au/v1/sites/#{site_id}/prices/current")
     .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})

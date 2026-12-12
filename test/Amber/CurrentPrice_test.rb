@@ -31,6 +31,11 @@ describe Amber::CurrentPrice do
       _(current_price.estimate).must_equal(true)
     end
 
+    it "uses the client given, rather than making one" do
+      client = Amber::Client.new(api_token: api_token)
+      _(Amber::CurrentPrice.all(client: client, site_id: site_id).first.per_kwh).must_equal(31.47)
+    end
+
     it "parses date as a Date, and the times as DateTimes" do
       _(current_price.date).must_equal(Date.new(2023, 6, 17))
       _(current_price.start_time).must_equal(DateTime.parse('2023-06-17T09:30:01Z'))
