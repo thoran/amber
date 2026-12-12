@@ -32,13 +32,13 @@ class Amber
     end
 
     class << self
-      def all(client: nil, api_token:)
+      def all(client: nil, api_token: nil)
         load(client: client, api_token: api_token)
       end
 
       private
     
-      def load(client: nil, api_token:)
+      def load(client: nil, api_token: nil)
         client ||= Client.new(api_token: api_token)
         client.sites.collect do |site|
           self.new(

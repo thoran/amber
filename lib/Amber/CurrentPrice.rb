@@ -6,13 +6,13 @@ require 'date'
 class Amber
   class CurrentPrice
     class << self
-      def all(client: nil, api_token:, site_id:, nxt: nil, previous: nil, resolution: nil)
+      def all(client: nil, api_token: nil, site_id:, nxt: nil, previous: nil, resolution: nil)
         load(client: client, api_token: api_token, site_id: site_id, nxt: nxt, previous: previous, resolution: resolution)
       end
 
       private
 
-      def load(client: nil, api_token:, site_id:, nxt: nil, previous: nil, resolution: nil)
+      def load(client: nil, api_token: nil, site_id:, nxt: nil, previous: nil, resolution: nil)
         client ||= Client.new(api_token: api_token)
         client.prices_current(site_id: site_id, nxt: nxt, previous: previous, resolution: resolution).collect do |current_price|
           self.new(
