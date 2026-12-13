@@ -2,6 +2,12 @@
 
 ## 20261213
 
+0.5.1: ~ Amber::Site: Whitespace is tidied.
+
+1. ~ Amber::Site: - the blank line opening the class.
+2. ~ Amber::Site.load: - the trailing spaces on the blank line before it.
+3. ~ Amber::VERSION: /0.5.0/0.5.1/
+
 0.5.0: + Amber::Client#logger, and logging of requests and responses, with responses checked by handle_response.
 
 1. ~ Amber::Client#initialize: + logger:.

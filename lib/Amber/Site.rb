@@ -5,7 +5,6 @@ require 'date'
 
 class Amber
   class Site
-
     class Channel
       class << self
         def load(channels)
@@ -39,7 +38,7 @@ class Amber
       end
 
       private
-    
+
       def load(client: nil, api_token: nil)
         client ||= Client.new(api_token: api_token)
         client.sites.collect do |site|
