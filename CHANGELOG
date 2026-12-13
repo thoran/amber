@@ -1,5 +1,13 @@
 # amber/CHANGELOG
 
+## 20261213
+
+0.4.1: ~ CurrentPrice.load takes nxt:, previous: and resolution: as required, the defaults staying on .all alone.
+
+1. ~ Amber::CurrentPrice.load: nxt:, previous: and resolution: are required. Their defaults copied .all's, and would go stale were those changed.
+2. ~ Amber::Site, Amber::Site::Channel, Amber::CurrentPrice: initialize is under private, as in Amber, Amber::Client and Amber::Error.
+3. ~ Amber::VERSION: /0.4.0/0.4.1/
+
 ## 20261212
 
 0.4.0: The token is taken by setter or block, a missing one is named, and a failed request raises Amber::Error.

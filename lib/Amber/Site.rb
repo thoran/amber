@@ -24,6 +24,8 @@ class Amber
         :type,
         :tariff
 
+      private
+
       def initialize(identifier:, type:, tariff:)
         @identifier = identifier
         @type = type
@@ -60,6 +62,8 @@ class Amber
       :network,
       :status,
       :active_from
+
+    private
 
     def initialize(id:, nmi:, channels:, network:, status:, active_from:)
       @id = id

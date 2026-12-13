@@ -12,7 +12,7 @@ class Amber
 
       private
 
-      def load(client: nil, api_token: nil, site_id:, nxt: nil, previous: nil, resolution: nil)
+      def load(client: nil, api_token: nil, site_id:, nxt:, previous:, resolution:)
         client ||= Client.new(api_token: api_token)
         client.prices_current(site_id: site_id, nxt: nxt, previous: previous, resolution: resolution).collect do |current_price|
           self.new(
@@ -48,6 +48,8 @@ class Amber
       :spike_status,
       :descriptor,
       :estimate
+
+    private
 
     def initialize(type:, date:, duration:, start_time:, end_time:, nem_time:, per_kwh:, renewables:, spot_per_kwh:, channel_type:, spike_status:, descriptor:, estimate:)
       @type = type
