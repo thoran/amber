@@ -60,6 +60,8 @@ site.active_from  # => #<Date: 2023-01-01>
 site.channels.collect(&:identifier)  # => ["E1", "B1"]
 ```
 
+A site's `active_from` is nil where Amber gives no date for it.
+
 ### Current prices
 
 ```ruby

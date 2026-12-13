@@ -70,7 +70,7 @@ class Amber
       @channels = channels
       @network = network
       @status = status
-      @active_from = Date.parse(active_from)
+      @active_from = active_from && Date.parse(active_from)
     end
   end
 end

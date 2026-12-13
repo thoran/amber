@@ -2,6 +2,13 @@
 
 ## 20261213
 
+0.5.2: ~ Amber::Site#active_from is nil where the API gives no activeFrom, rather than raising.
+
+1. ~ Amber::Site#initialize: active_from is parsed only where given. Amber's API leaves activeFrom out where it has no date for a site.
+2. ~ test/Amber/Site_test.rb: + a test for a site without activeFrom.
+3. ~ README.md: + active_from being nil.
+4. ~ Amber::VERSION: /0.5.1/0.5.2/
+
 0.5.1: ~ Amber::Site: Whitespace is tidied.
 
 1. ~ Amber::Site: - the blank line opening the class.

@@ -35,6 +35,13 @@ describe Amber::Site do
       _(site.active_from).must_equal(Date.new(2023, 1, 1))
     end
 
+    it "gives nil for activeFrom where the API gives none" do
+      sites = JSON.parse(fixture('sites'))
+      sites.first.delete('activeFrom')
+      stub_request(:get, 'https://api.amber.com.au/v1/sites').to_return(body: JSON.generate(sites))
+      _(site.active_from).must_be_nil
+    end
+
     it "returns the site's channels as Site::Channels" do
       _(site.channels.collect(&:identifier)).must_equal(%w{E1 B1})
       _(site.channels.collect(&:type)).must_equal(%w{general feedIn})
