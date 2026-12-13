@@ -7,14 +7,12 @@ class Amber
   class Site
     class Channel
       class << self
-        def load(channels)
-          channels.collect do |channel|
-            self.new(
-              identifier: channel['identifier'],
-              type: channel['type'],
-              tariff: channel['tariff']
-            )
-          end
+        def new_from_hash(channel)
+          self.new(
+            identifier: channel['identifier'],
+            type: channel['type'],
+            tariff: channel['tariff']
+          )
         end
       end # class << self
 
@@ -45,7 +43,7 @@ class Amber
           self.new(
             id: site['id'],
             nmi: site['nmi'],
-            channels: Channel.load(site['channels']),
+            channels: site['channels'].collect{|channel| Channel.new_from_hash(channel)},
             network: site['network'],
             status: site['status'],
             active_from: site['activeFrom']

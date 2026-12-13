@@ -2,6 +2,14 @@
 
 ## 20261213
 
+0.5.3: /Amber::Site::Channel.load/Amber::Site::Channel.new_from_hash/, building one Channel from a hash in hand.
+
+1. /Amber::Site::Channel.load/Amber::Site::Channel.new_from_hash/
+2. ~ Amber::Site::Channel.new_from_hash: Takes one channel's hash rather than the array of them. Load is kept for what is backed by a request.
+3. ~ Amber::Site.load: Builds each channel by Channel.new_from_hash.
+4. ~ test/Amber/Site_test.rb: + a test for Site::Channel.new_from_hash.
+5. ~ Amber::VERSION: /0.5.2/0.5.3/
+
 0.5.2: ~ Amber::Site#active_from is nil where the API gives no activeFrom, rather than raising.
 
 1. ~ Amber::Site#initialize: active_from is parsed only where given. Amber's API leaves activeFrom out where it has no date for a site.

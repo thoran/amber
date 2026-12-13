@@ -53,4 +53,13 @@ describe Amber::Site do
       _(Amber::Site.all(client: client).first.id).must_equal(site_id)
     end
   end
+
+  describe Amber::Site::Channel do
+    describe ".new_from_hash" do
+      it "builds a Channel from the API's hash for it" do
+        channel = Amber::Site::Channel.new_from_hash('identifier' => 'E1', 'type' => 'general', 'tariff' => 'A100')
+        _([channel.identifier, channel.type, channel.tariff]).must_equal(%w{E1 general A100})
+      end
+    end
+  end
 end
