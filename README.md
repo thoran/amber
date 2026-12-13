@@ -56,11 +56,13 @@ site.id           # => "01J..."
 site.nmi          # => "..."
 site.network      # => "Jemena"
 site.status       # => "active"
-site.active_from  # => #<Date: 2023-01-01>
+site.active_from      # => #<Date: 2023-01-01>
+site.closed_on        # => nil
+site.interval_length  # => 30
 site.channels.collect(&:identifier)  # => ["E1", "B1"]
 ```
 
-A site's `active_from` is nil where Amber gives no date for it.
+A site's `active_from` is nil where Amber gives no date for it, and its `closed_on` is nil until it closes. `interval_length` is the length in minutes of the intervals it's billed on, 5 or 30.
 
 ### Current prices
 
@@ -72,7 +74,12 @@ current_price.spot_per_kwh  # => 12.06
 current_price.renewables    # => 24.5
 current_price.descriptor    # => "neutral"
 current_price.start_time    # => #<DateTime: 2023-06-17T09:30:01+00:00>
+current_price.tariff_information.period  # => "peak"
+current_price.range.max                  # => 14.25
+current_price.advanced_price.predicted   # => 31.47
 ```
+
+`tariff_information` is a `CurrentPrice::TariffInformation`, with `period`, `season`, `block` and `demand_window`, each nil where it doesn't apply to the site's tariff. `range`, a `CurrentPrice::Range` with `min` and `max`, and `advanced_price`, a `CurrentPrice::AdvancedPrice` with `low`, `predicted` and `high`, come only on current and forecast intervals. Each of the three is nil where Amber gives none.
 
 The intervals either side of the current one are asked for with `nxt:` (sent as `next`) and `previous:`, and their length in minutes with `resolution:`:
 

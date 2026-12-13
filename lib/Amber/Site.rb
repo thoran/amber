@@ -46,7 +46,9 @@ class Amber
             channels: site['channels'].collect{|channel| Channel.new_from_hash(channel)},
             network: site['network'],
             status: site['status'],
-            active_from: site['activeFrom']
+            active_from: site['activeFrom'],
+            closed_on: site['closedOn'],
+            interval_length: site['intervalLength']
           )
         end
       end
@@ -58,17 +60,21 @@ class Amber
       :channels,
       :network,
       :status,
-      :active_from
+      :active_from,
+      :closed_on,
+      :interval_length
 
     private
 
-    def initialize(id:, nmi:, channels:, network:, status:, active_from:)
+    def initialize(id:, nmi:, channels:, network:, status:, active_from:, closed_on:, interval_length:)
       @id = id
       @nmi = nmi
       @channels = channels
       @network = network
       @status = status
       @active_from = active_from && Date.parse(active_from)
+      @closed_on = closed_on && Date.parse(closed_on)
+      @interval_length = interval_length
     end
   end
 end

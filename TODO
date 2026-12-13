@@ -1,6 +1,5 @@
 # TODO
 
-1. Take the fields the API gives which Site and CurrentPrice don't yet: a site's closedOn and intervalLength, and a price's tariffInformation, range and advancedPrice.
-2. + Amber::Client#prices, for prices over a range of dates.
-3. + Amber::Client#usage
-4. + Amber::Client#renewables
+1. + Amber::Client#prices, for prices over a range of dates.
+2. + Amber::Client#usage
+3. + Amber::Client#renewables

@@ -2,6 +2,22 @@
 
 ## 20261213
 
+0.6.0: + Amber::Site#closed_on, #interval_length; + Amber::CurrentPrice#tariff_information, #range, #advanced_price.
+
+1. ~ Amber::Site: + #closed_on, parsed as a Date, nil where the API gives no closedOn; + #interval_length
+2. + Amber::CurrentPrice::TariffInformation: .new_from_hash, #period, #season, #block, #demand_window.
+3. + Amber::CurrentPrice::Range: .new_from_hash, #min, #max.
+4. + Amber::CurrentPrice::AdvancedPrice: .new_from_hash, #low, #predicted, #high.
+5. ~ Amber::CurrentPrice: + #tariff_information, #range, #advanced_price, each nil where the API gives none.
+6. ~ test/fixtures/sites.json: + intervalLength, + closedOn on the closed site.
+7. ~ test/fixtures/current_prices.json: + tariffInformation, range, advancedPrice.
+8. ~ test/helper.rb: stub_sites, stub_prices_current: + body:.
+9. ~ test/Amber/Site_test.rb: + tests for closed_on and interval_length.
+10. ~ test/Amber/CurrentPrice_test.rb: + tests for tariff_information, range and advanced_price, given, null and absent, and for each class's new_from_hash.
+11. ~ README.md: + the new fields.
+12. ~ TODO: - Taking the fields Site and CurrentPrice didn't yet.
+13. ~ Amber::VERSION: /0.5.3/0.6.0/
+
 0.5.3: /Amber::Site::Channel.load/Amber::Site::Channel.new_from_hash/, building one Channel from a hash in hand.
 
 1. /Amber::Site::Channel.load/Amber::Site::Channel.new_from_hash/

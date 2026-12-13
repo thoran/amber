@@ -8,7 +8,8 @@
     ],
     "network": "Jemena",
     "status": "active",
-    "activeFrom": "2023-01-01"
+    "activeFrom": "2023-01-01",
+    "intervalLength": 30
   },
   {
     "id": "01J000000000000000000SITE2",
@@ -18,6 +19,8 @@
     ],
     "network": "Ausgrid",
     "status": "closed",
-    "activeFrom": "2022-07-01"
+    "activeFrom": "2022-07-01",
+    "closedOn": "2024-03-31",
+    "intervalLength": 5
   }
 ]

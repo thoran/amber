@@ -10,8 +10,11 @@
     "renewables": 24.5,
     "spotPerKwh": 12.06,
     "channelType": "general",
+    "tariffInformation": {"period": "peak", "season": "winter", "demandWindow": false},
     "spikeStatus": "none",
     "descriptor": "neutral",
-    "estimate": true
+    "estimate": true,
+    "range": {"min": 10.5, "max": 14.25},
+    "advancedPrice": {"low": 25.1, "predicted": 31.47, "high": 40.2}
   }
 ]

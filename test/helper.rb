@@ -32,10 +32,10 @@ def fixture(name)
   File.read(File.expand_path("fixtures/#{name}.json", __dir__))
 end
 
-def stub_sites
+def stub_sites(body: fixture('sites'))
   stub_request(:get, 'https://api.amber.com.au/v1/sites')
     .with(headers: {'Authorization' => "Bearer #{api_token}"})
-    .to_return(body: fixture('sites'))
+    .to_return(body: body)
 end
 
 def stub_sites_failing(status:, body:)
@@ -43,8 +43,8 @@ def stub_sites_failing(status:, body:)
     .to_return(status: status, body: body)
 end
 
-def stub_prices_current(query: {})
+def stub_prices_current(query: {}, body: fixture('current_prices'))
   stub_request(:get, "https://api.amber.com.au/v1/sites/#{site_id}/prices/current")
     .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})
-    .to_return(body: fixture('current_prices'))
+    .to_return(body: body)
 end

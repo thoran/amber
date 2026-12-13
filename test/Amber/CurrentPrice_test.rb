@@ -42,5 +42,72 @@ describe Amber::CurrentPrice do
       _(current_price.end_time).must_equal(DateTime.parse('2023-06-17T10:00:00Z'))
       _(current_price.nem_time).must_equal(DateTime.parse('2023-06-17T20:00:00+10:00'))
     end
+
+    it "returns the interval's tariff information as a CurrentPrice::TariffInformation" do
+      _(current_price.tariff_information).must_be_instance_of(Amber::CurrentPrice::TariffInformation)
+      _(current_price.tariff_information.period).must_equal('peak')
+      _(current_price.tariff_information.season).must_equal('winter')
+      _(current_price.tariff_information.block).must_be_nil
+      _(current_price.tariff_information.demand_window).must_equal(false)
+    end
+
+    it "returns the interval's range as a CurrentPrice::Range" do
+      _(current_price.range).must_be_instance_of(Amber::CurrentPrice::Range)
+      _(current_price.range.min).must_equal(10.5)
+      _(current_price.range.max).must_equal(14.25)
+    end
+
+    it "returns the interval's advanced price as a CurrentPrice::AdvancedPrice" do
+      _(current_price.advanced_price).must_be_instance_of(Amber::CurrentPrice::AdvancedPrice)
+      _(current_price.advanced_price.low).must_equal(25.1)
+      _(current_price.advanced_price.predicted).must_equal(31.47)
+      _(current_price.advanced_price.high).must_equal(40.2)
+    end
+
+    it "gives nil for tariffInformation, range and advancedPrice where the API gives null" do
+      current_prices = JSON.parse(fixture('current_prices'))
+      current_prices.first.merge!('tariffInformation' => nil, 'range' => nil, 'advancedPrice' => nil)
+      stub_prices_current(body: JSON.generate(current_prices))
+      _(current_price.tariff_information).must_be_nil
+      _(current_price.range).must_be_nil
+      _(current_price.advanced_price).must_be_nil
+    end
+
+    it "gives nil for range and advancedPrice where the API gives none, as for an actual interval" do
+      current_prices = JSON.parse(fixture('current_prices'))
+      current_prices.first['type'] = 'ActualInterval'
+      current_prices.first.delete('range')
+      current_prices.first.delete('advancedPrice')
+      stub_prices_current(body: JSON.generate(current_prices))
+      _(current_price.range).must_be_nil
+      _(current_price.advanced_price).must_be_nil
+    end
+  end
+
+  describe Amber::CurrentPrice::TariffInformation do
+    describe ".new_from_hash" do
+      it "builds a TariffInformation from the API's hash for it" do
+        tariff_information = Amber::CurrentPrice::TariffInformation.new_from_hash('period' => 'offPeak', 'block' => 1)
+        _([tariff_information.period, tariff_information.season, tariff_information.block, tariff_information.demand_window]).must_equal(['offPeak', nil, 1, nil])
+      end
+    end
+  end
+
+  describe Amber::CurrentPrice::Range do
+    describe ".new_from_hash" do
+      it "builds a Range from the API's hash for it" do
+        range = Amber::CurrentPrice::Range.new_from_hash('min' => 1.5, 'max' => 2.5)
+        _([range.min, range.max]).must_equal([1.5, 2.5])
+      end
+    end
+  end
+
+  describe Amber::CurrentPrice::AdvancedPrice do
+    describe ".new_from_hash" do
+      it "builds an AdvancedPrice from the API's hash for it" do
+        advanced_price = Amber::CurrentPrice::AdvancedPrice.new_from_hash('low' => 1, 'predicted' => 3, 'high' => 10)
+        _([advanced_price.low, advanced_price.predicted, advanced_price.high]).must_equal([1, 3, 10])
+      end
+    end
   end
 end

@@ -38,8 +38,20 @@ describe Amber::Site do
     it "gives nil for activeFrom where the API gives none" do
       sites = JSON.parse(fixture('sites'))
       sites.first.delete('activeFrom')
-      stub_request(:get, 'https://api.amber.com.au/v1/sites').to_return(body: JSON.generate(sites))
+      stub_sites(body: JSON.generate(sites))
       _(site.active_from).must_be_nil
+    end
+
+    it "parses closedOn as a Date" do
+      _(Amber::Site.all(api_token: api_token).last.closed_on).must_equal(Date.new(2024, 3, 31))
+    end
+
+    it "gives nil for closedOn where the API gives none" do
+      _(site.closed_on).must_be_nil
+    end
+
+    it "takes the site's interval length in minutes" do
+      _(Amber::Site.all(api_token: api_token).collect(&:interval_length)).must_equal([30, 5])
     end
 
     it "returns the site's channels as Site::Channels" do
