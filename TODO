@@ -4,4 +4,3 @@
 2. + Amber::Client#prices, for prices over a range of dates.
 3. + Amber::Client#usage
 4. + Amber::Client#renewables
-5. Process responses by get, do_request and handle_response, taking logger: and logging requests and responses.

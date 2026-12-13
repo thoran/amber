@@ -11,26 +11,32 @@ class Amber
   class Client
     API_HOST = 'api.amber.com.au'
 
-    attr_accessor :api_token
+    class << self
+      def path_prefix
+        '/v1'
+      end
+    end # class << self
 
     def sites
-      path = "/v1/sites"
-      do_request(request_string: request_string(path))
+      response = get(path: '/sites')
+      handle_response(response)
     end
 
     def prices_current(site_id:, nxt: nil, previous: nil, resolution: nil)
-      path = "/v1/sites/#{site_id}/prices/current"
-      params = {}
-      params.merge!(next: nxt) if nxt
-      params.merge!(previous: previous) if previous
-      params.merge!(resolution: resolution) if resolution
-      do_request(request_string: request_string(path), params: params)
+      args = {next: nxt, previous: previous, resolution: resolution}.compact
+      response = get(path: "/sites/#{site_id}/prices/current", args: args)
+      handle_response(response)
     end
+
+    attr_accessor\
+      :api_token,
+      :logger
 
     private
 
-    def initialize(api_token: nil)
+    def initialize(api_token: nil, logger: nil)
       @api_token = api_token
+      @logger = logger
       yield(self) if block_given?
     end
 
@@ -46,14 +52,62 @@ class Amber
     end
 
     def request_string(path)
-      "https://#{API_HOST}#{path}"
+      "https://#{API_HOST}#{self.class.path_prefix}#{path}"
     end
 
-    def do_request(request_string:, params: {})
+    def headers
+      {'Authorization' => "Bearer #{@api_token}"}
+    end
+
+    def do_request(verb:, path:, args: {})
       validate_args(api_token: @api_token)
-      response = HTTP.get(request_string, params, {Authorization: "Bearer #{@api_token}"})
-      raise Amber::Error.new(code: response.code, message: response.message, body: response.body) unless response.success?
-      JSON.parse(response.body)
+      log_request(verb: verb, request_string: request_string(path), args: args) if use_logging?
+      HTTP.send(verb.to_s.downcase, request_string(path), args, headers)
+    end
+
+    def get(path:, args: {})
+      do_request(verb: 'GET', path: path, args: args)
+    end
+
+    def use_logging?
+      !@logger.nil?
+    end
+
+    def log_args?(args)
+      !args.values.all?(&:nil?)
+    end
+
+    def log_request(verb:, request_string:, args:)
+      log_string = "#{verb} #{request_string}\n"
+      if log_args?(args)
+        log_string << "  Args: #{args}\n"
+      end
+      @logger.info(log_string)
+    end
+
+    def log_response(code:, message:, body:)
+      log_string = "Code: #{code}\n"
+      log_string << "Message: #{message}\n"
+      log_string << "Body: #{body}\n"
+      @logger.info(log_string)
+    end
+
+    def log_error(code:, message:, body:)
+      log_string = "Code: #{code}\n"
+      log_string << "Message: #{message}\n"
+      log_string << "Body: #{body}\n"
+      @logger.error(log_string)
+    end
+
+    def handle_response(response)
+      if response.success?
+        parsed_body = JSON.parse(response.body)
+        log_response(code: response.code, message: response.message, body: response.body) if use_logging?
+        parsed_body
+      else
+        log_error(code: response.code, message: response.message, body: response.body) if use_logging?
+        raise Amber::Error.new(code: response.code, message: response.message, body: response.body)
+      end
     end
   end
 end

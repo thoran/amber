@@ -1,6 +1,8 @@
 # test/Amber/Client_test.rb
 
 require_relative '../helper'
+require 'logger'
+require 'stringio'
 
 describe Amber::Client do
   let(:client){Amber::Client.new(api_token: api_token)}
@@ -65,6 +67,54 @@ describe Amber::Client do
 
     it "raises a RuntimeError" do
       _(Amber::Error.ancestors).must_include(RuntimeError)
+    end
+  end
+
+  describe "#logger" do
+    it "is nil unless given" do
+      _(client.logger).must_be_nil
+    end
+
+    it "is taken by the logger: keyword" do
+      logger = Logger.new(StringIO.new)
+      _(Amber::Client.new(api_token: api_token, logger: logger).logger).must_be_same_as(logger)
+    end
+  end
+
+  describe "logging" do
+    let(:log){StringIO.new}
+    let(:client){Amber::Client.new(api_token: api_token, logger: Logger.new(log))}
+
+    it "logs requests, with their args" do
+      stub_prices_current(query: {'next' => '2'})
+      client.prices_current(site_id: site_id, nxt: 2)
+      _(log.string).must_include("GET https://api.amber.com.au/v1/sites/#{site_id}/prices/current")
+      _(log.string).must_match(/Args: \{next: 2\}/)
+    end
+
+    it "logs no args where there are none" do
+      stub_sites
+      client.sites
+      _(log.string).wont_include('Args:')
+    end
+
+    it "keeps the token out of the log" do
+      stub_sites
+      client.sites
+      _(log.string).wont_include(api_token)
+    end
+
+    it "logs responses" do
+      stub_sites
+      client.sites
+      _(log.string).must_match(/INFO -- : Code: 200/)
+      _(log.string).must_match(/Body: \[/)
+    end
+
+    it "logs errors" do
+      stub_sites_failing(status: [401, 'Unauthorized'], body: '')
+      _{client.sites}.must_raise(Amber::Error)
+      _(log.string).must_match(/ERROR -- : Code: 401\nMessage: Unauthorized/)
     end
   end
 end

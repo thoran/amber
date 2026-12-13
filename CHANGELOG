@@ -2,6 +2,23 @@
 
 ## 20261213
 
+0.5.0: + Amber::Client#logger, and logging of requests and responses, with responses checked by handle_response.
+
+1. ~ Amber::Client#initialize: + logger:.
+2. + Amber::Client#logger, and its setter.
+3. + Amber::Client.path_prefix
+4. + Amber::Client#get, #headers, #handle_response
+5. + Amber::Client#use_logging?, #log_args?, #log_request, #log_response, #log_error
+6. ~ Amber::Client#sites, #prices_current: Each requests by get and returns what handle_response gives.
+7. ~ Amber::Client#do_request: Takes verb:, path: and args:, logs the request without its headers, and returns the response unchecked.
+8. ~ Amber::Client#request_string: + path_prefix.
+9. ~ test/Amber/Client_test.rb: + tests for the logger, and for logging requests, responses and errors, the token kept out.
+10. ~ amber.rb.gemspec: + logger as a development dependency, no longer a default gem since Ruby 4.0.
+11. ~ test/gemspec_test.rb: + logger
+12. ~ README.md: + Logging section.
+13. ~ TODO: - Processing responses by handle_response, with logging.
+14. ~ Amber::VERSION: /0.4.1/0.5.0/
+
 0.4.1: ~ CurrentPrice.load takes nxt:, previous: and resolution: as required, the defaults staying on .all alone.
 
 1. ~ Amber::CurrentPrice.load: nxt:, previous: and resolution: are required. Their defaults copied .all's, and would go stale were those changed.

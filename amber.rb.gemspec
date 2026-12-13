@@ -50,6 +50,7 @@ Gem::Specification.new do |spec|
   ]
 
   spec.development_dependencies = %w{
+    logger
     rake
     minitest
     webmock

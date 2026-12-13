@@ -103,6 +103,21 @@ rescue Amber::Error => e
 end
 ```
 
+### Logging
+
+A client logs when it has somewhere to log to, and not at all when it does not. Hand it any object answering to `#info` and `#error`; the standard library's `Logger` will do.
+
+```ruby
+require 'logger'
+
+client = Amber::Client.new(api_token: 'psk_...', logger: Logger.new($stdout))
+sites = Amber::Site.all(client: client)
+```
+
+A request is logged with its args and without its headers, the only one being the token. A response is logged as info where it succeeded, and as an error where it did not.
+
+Amber takes no logger, being a convenience over the client: to log, pass a client to `Amber::Site.all` or `Amber::CurrentPrice.all`.
+
 ### AmberElectric
 
 Before 0.2.0 the class was AmberElectric, which remains as an alias of Amber.

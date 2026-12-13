@@ -30,7 +30,7 @@ describe "amber.rb.gemspec" do
   end
 
   it "declares its development dependencies" do
-    _(spec.development_dependencies.collect(&:name).sort).must_equal(%w{minitest rake webmock})
+    _(spec.development_dependencies.collect(&:name).sort).must_equal(%w{logger minitest rake webmock})
   end
 
   it "ships the gemspec which names it, the Rakefile and the fixtures" do
