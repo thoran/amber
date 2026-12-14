@@ -12,6 +12,19 @@ describe Amber do
     end
   end
 
+  describe "#prices" do
+    it "returns the prices as Prices" do
+      stub_prices
+      _(amber.prices(site_id: site_id).collect(&:per_kwh)).must_equal([29.83, 31.47, 33.02])
+    end
+
+    it "passes start_date, end_date and resolution on" do
+      stub = stub_prices(query: {'startDate' => '2023-06-11', 'endDate' => '2023-06-17', 'resolution' => '30'})
+      amber.prices(site_id: site_id, start_date: Date.new(2023, 6, 11), end_date: Date.new(2023, 6, 17), resolution: 30)
+      assert_requested(stub)
+    end
+  end
+
   describe "#prices_current" do
     it "returns the current prices as CurrentPrices" do
       stub_prices_current

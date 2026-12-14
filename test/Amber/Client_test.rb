@@ -16,6 +16,19 @@ describe Amber::Client do
     end
   end
 
+  describe "#prices" do
+    it "returns the prices as parsed JSON" do
+      stub_prices
+      _(client.prices(site_id: site_id).collect{|price| price['type']}).must_equal(%w{ActualInterval CurrentInterval ForecastInterval})
+    end
+
+    it "passes start_date as startDate, end_date as endDate, and resolution as it is" do
+      stub = stub_prices(query: {'startDate' => '2023-06-11', 'endDate' => '2023-06-17', 'resolution' => '5'})
+      client.prices(site_id: site_id, start_date: '2023-06-11', end_date: '2023-06-17', resolution: 5)
+      assert_requested(stub)
+    end
+  end
+
   describe "#prices_current" do
     it "returns the current prices as parsed JSON" do
       stub_prices_current

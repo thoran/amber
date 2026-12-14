@@ -1,5 +1,4 @@
 # TODO
 
-1. + Amber::Client#prices, for prices over a range of dates.
-2. + Amber::Client#usage
-3. + Amber::Client#renewables
+1. + Amber::Client#usage
+2. + Amber::Client#renewables

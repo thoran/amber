@@ -4,6 +4,7 @@
 require_relative 'Amber/Client'
 require_relative 'Amber/Error'
 require_relative 'Amber/Site'
+require_relative 'Amber/Price'
 require_relative 'Amber/CurrentPrice'
 require_relative 'Amber/VERSION'
 
@@ -12,6 +13,10 @@ class Amber
 
   def sites
     Amber::Site.all(api_token: @api_token)
+  end
+
+  def prices(site_id:, start_date: nil, end_date: nil, resolution: nil)
+    Amber::Price.all(api_token: @api_token, site_id: site_id, start_date: start_date, end_date: end_date, resolution: resolution)
   end
 
   def prices_current(site_id:, nxt: nil, previous: nil, resolution: nil)

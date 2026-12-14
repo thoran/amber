@@ -22,6 +22,12 @@ class Amber
       handle_response(response)
     end
 
+    def prices(site_id:, start_date: nil, end_date: nil, resolution: nil)
+      args = {startDate: start_date, endDate: end_date, resolution: resolution}.compact
+      response = get(path: "/sites/#{site_id}/prices", args: args)
+      handle_response(response)
+    end
+
     def prices_current(site_id:, nxt: nil, previous: nil, resolution: nil)
       args = {next: nxt, previous: previous, resolution: resolution}.compact
       response = get(path: "/sites/#{site_id}/prices/current", args: args)

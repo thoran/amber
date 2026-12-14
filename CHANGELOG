@@ -1,5 +1,27 @@
 # amber/CHANGELOG
 
+## 20261214
+
+0.7.0: + Amber#prices, + Amber::Price, + Amber::Client#prices, for the prices at a site over a range of dates.
+
+1. + Amber#prices
+2. + Amber::Price: .all, .new_from_hash, and the fields CurrentPrice had.
+3. /Amber::CurrentPrice::TariffInformation/Amber::Price::TariffInformation/
+4. /Amber::CurrentPrice::Range/Amber::Price::Range/
+5. /Amber::CurrentPrice::AdvancedPrice/Amber::Price::AdvancedPrice/
+6. ~ Amber::CurrentPrice: A subclass of Price, keeping its own .all and .load, which builds each interval by Price.new_from_hash. Price's nested classes are still named under CurrentPrice, by inheritance.
+7. + Amber::Client#prices: Takes site_id:, start_date:, end_date:, and resolution:, sending the dates as startDate and endDate.
+8. ~ lib/amber.rb: + require_relative 'Amber/Price'
+9. + test/fixtures/prices.json: An actual, a current, and a forecast interval.
+10. ~ test/helper.rb: + stub_prices
+11. ~ test/amber_test.rb: + tests for #prices
+12. + test/Amber/Price_test.rb: The tests for the nested classes are moved here from CurrentPrice_test.rb.
+13. ~ test/Amber/CurrentPrice_test.rb: + tests that it is a Price, and that Price's nested classes are named under it; - the tests for the nested classes; its fields' classes are named under Price.
+14. ~ test/Amber/Client_test.rb: + tests for #prices
+15. ~ README.md: + Prices section; the nested classes are named under Price.
+16. ~ TODO: - Amber::Client#prices
+17. ~ Amber::VERSION: /0.6.0/0.7.0/
+
 ## 20261213
 
 0.6.0: + Amber::Site#closed_on, #interval_length; + Amber::CurrentPrice#tariff_information, #range, #advanced_price.

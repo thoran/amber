@@ -48,3 +48,9 @@ def stub_prices_current(query: {}, body: fixture('current_prices'))
     .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})
     .to_return(body: body)
 end
+
+def stub_prices(query: {}, body: fixture('prices'))
+  stub_request(:get, "https://api.amber.com.au/v1/sites/#{site_id}/prices")
+    .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})
+    .to_return(body: body)
+end

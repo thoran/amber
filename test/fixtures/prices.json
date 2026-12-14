@@ -1,0 +1,52 @@
+[
+  {
+    "type": "ActualInterval",
+    "date": "2023-06-17",
+    "duration": 30,
+    "startTime": "2023-06-17T09:00:01Z",
+    "endTime": "2023-06-17T09:30:00Z",
+    "nemTime": "2023-06-17T19:30:00+10:00",
+    "perKwh": 29.83,
+    "renewables": 22.1,
+    "spotPerKwh": 10.72,
+    "channelType": "general",
+    "tariffInformation": {"period": "peak", "season": "winter", "demandWindow": false},
+    "spikeStatus": "none",
+    "descriptor": "neutral"
+  },
+  {
+    "type": "CurrentInterval",
+    "date": "2023-06-17",
+    "duration": 30,
+    "startTime": "2023-06-17T09:30:01Z",
+    "endTime": "2023-06-17T10:00:00Z",
+    "nemTime": "2023-06-17T20:00:00+10:00",
+    "perKwh": 31.47,
+    "renewables": 24.5,
+    "spotPerKwh": 12.06,
+    "channelType": "general",
+    "tariffInformation": {"period": "peak", "season": "winter", "demandWindow": false},
+    "spikeStatus": "none",
+    "descriptor": "neutral",
+    "estimate": true,
+    "range": {"min": 10.5, "max": 14.25},
+    "advancedPrice": {"low": 25.1, "predicted": 31.47, "high": 40.2}
+  },
+  {
+    "type": "ForecastInterval",
+    "date": "2023-06-17",
+    "duration": 30,
+    "startTime": "2023-06-17T10:00:01Z",
+    "endTime": "2023-06-17T10:30:00Z",
+    "nemTime": "2023-06-17T20:30:00+10:00",
+    "perKwh": 33.02,
+    "renewables": 25.8,
+    "spotPerKwh": 13.4,
+    "channelType": "general",
+    "tariffInformation": {"period": "peak", "season": "winter", "demandWindow": false},
+    "spikeStatus": "potential",
+    "descriptor": "high",
+    "range": {"min": 11.9, "max": 16.3},
+    "advancedPrice": {"low": 27.4, "predicted": 33.02, "high": 44.75}
+  }
+]

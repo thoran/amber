@@ -2,7 +2,7 @@
 
 ## Description
 
-Access the Amber API with Ruby: a customer's sites, with their channels, and the current prices at a site, each as an object.
+Access the Amber API with Ruby: a customer's sites, with their channels, and the prices at a site, current or over a range of dates, each as an object.
 
 ## Installation
 
@@ -64,6 +64,23 @@ site.channels.collect(&:identifier)  # => ["E1", "B1"]
 
 A site's `active_from` is nil where Amber gives no date for it, and its `closed_on` is nil until it closes. `interval_length` is the length in minutes of the intervals it's billed on, 5 or 30.
 
+### Prices
+
+The prices at a site for each interval over a range of dates, of at most seven days, past, current, and forecast:
+
+```ruby
+prices = amber.prices(site_id: site.id, start_date: Date.new(2023, 6, 11), end_date: Date.new(2023, 6, 17))
+price = prices.first
+price.type        # => "ActualInterval"
+price.date        # => #<Date: 2023-06-11>
+price.per_kwh     # => 29.83
+price.descriptor  # => "neutral"
+```
+
+`start_date:` and `end_date:` are sent as `startDate` and `endDate`, and may be Dates or strings such as `"2023-06-11"`; each defaults to today. The length of the intervals in minutes, 5 or 30, is asked for with `resolution:`, the default being the site's `interval_length`.
+
+A `Price` has the same fields as a current price, below. Its `type` is `ActualInterval`, `CurrentInterval` or `ForecastInterval`, and `estimate` is nil on any but the current interval.
+
 ### Current prices
 
 ```ruby
@@ -79,7 +96,9 @@ current_price.range.max                  # => 14.25
 current_price.advanced_price.predicted   # => 31.47
 ```
 
-`tariff_information` is a `CurrentPrice::TariffInformation`, with `period`, `season`, `block` and `demand_window`, each nil where it doesn't apply to the site's tariff. `range`, a `CurrentPrice::Range` with `min` and `max`, and `advanced_price`, a `CurrentPrice::AdvancedPrice` with `low`, `predicted` and `high`, come only on current and forecast intervals. Each of the three is nil where Amber gives none.
+A `CurrentPrice` is a `Price`, asked for by where it falls from now rather than by date.
+
+`tariff_information` is a `Price::TariffInformation`, with `period`, `season`, `block`, and `demand_window`, each nil where it doesn't apply to the site's tariff. `range`, a `Price::Range` with `min` and `max`, and `advanced_price`, a `Price::AdvancedPrice` with `low`, `predicted`, and `high`, come only on current and forecast intervals. Each of the three is nil where Amber gives none. Each class is named under `CurrentPrice` too, as `CurrentPrice::Range`, as it was before 0.7.0.
 
 The intervals either side of the current one are asked for with `nxt:` (sent as `next`) and `previous:`, and their length in minutes with `resolution:`:
 
@@ -94,10 +113,11 @@ amber.prices_current(site_id: site.id, nxt: 2, previous: 1, resolution: 30)
 ```ruby
 client = Amber::Client.new(api_token: 'psk_...')
 client.sites
+client.prices(site_id: site.id, start_date: '2023-06-11', end_date: '2023-06-17')
 client.prices_current(site_id: site.id)
 ```
 
-It takes its token in the same ways as Amber does. `Amber::Site.all` and `Amber::CurrentPrice.all` take either a client, as `client:`, or a token, as `api_token:`.
+It takes its token in the same ways as Amber does. `Amber::Site.all`, `Amber::Price.all`, and `Amber::CurrentPrice.all` take either a client, as `client:`, or a token, as `api_token:`.
 
 ### Errors
 
@@ -125,7 +145,7 @@ sites = Amber::Site.all(client: client)
 
 A request is logged with its args and without its headers, the only one being the token. A response is logged as info where it succeeded, and as an error where it did not.
 
-Amber takes no logger, being a convenience over the client: to log, pass a client to `Amber::Site.all` or `Amber::CurrentPrice.all`.
+Amber takes no logger, being a convenience over the client: to log, pass a client to `Amber::Site.all`, `Amber::Price.all` or `Amber::CurrentPrice.all`.
 
 ### AmberElectric
 
