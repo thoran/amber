@@ -7,6 +7,7 @@ require_relative 'Amber/Site'
 require_relative 'Amber/Price'
 require_relative 'Amber/CurrentPrice'
 require_relative 'Amber/Usage'
+require_relative 'Amber/Renewable'
 require_relative 'Amber/VERSION'
 
 class Amber
@@ -26,6 +27,10 @@ class Amber
 
   def usage(site_id:, start_date:, end_date:)
     Amber::Usage.all(api_token: @api_token, site_id: site_id, start_date: start_date, end_date: end_date)
+  end
+
+  def renewables(state:, nxt: nil, previous: nil, resolution: nil)
+    Amber::Renewable.all(api_token: @api_token, state: state, nxt: nxt, previous: previous, resolution: resolution)
   end
 
   private

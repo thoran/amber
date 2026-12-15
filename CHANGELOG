@@ -1,5 +1,24 @@
 # amber/CHANGELOG
 
+## 20261216
+
+0.9.0: + Amber#renewables, + Amber::Renewable, + Amber::Client#renewables, for the renewables in a state's grid.
+
+1. + Amber#renewables
+2. + Amber::Renewable: .all, .new_from_hash, and the fields of a renewables interval.
+3. + Amber::Client#renewables: Takes state:, nxt:, previous:, and resolution:, sending nxt as next.
+4. ~ lib/amber.rb: + require_relative 'Amber/Renewable'
+5. + test/fixtures/renewables.json: An actual, a current, and a forecast interval.
+6. ~ test/helper.rb: + stub_renewables
+7. ~ test/amber_test.rb: + tests for #renewables
+8. + test/Amber/Renewable_test.rb
+9. ~ test/Amber/Client_test.rb: + tests for #renewables
+10. ~ README.md: + the Renewables section, and renewables under The client.
+11. ~ TODO: - Amber::Client#renewables
+12. ~ CHANGELOG: Two blank lines go between dates.
+13. ~ Amber::VERSION: /0.8.0/0.9.0/
+
+
 ## 20261215
 
 0.8.0: + Amber#usage, + Amber::Usage, + Amber::Client#usage, for what was used and fed in at a site over a range of dates.
@@ -18,6 +37,7 @@
 12. ~ README.md: The description says what Amber is, the Contributing steps take colons, and every list of three or more has a serial comma.
 13. ~ TODO: - Amber::Client#usage
 14. ~ Amber::VERSION: /0.7.0/0.8.0/
+
 
 ## 20261214
 
@@ -40,6 +60,7 @@
 15. ~ README.md: + Prices section; the nested classes are named under Price.
 16. ~ TODO: - Amber::Client#prices
 17. ~ Amber::VERSION: /0.6.0/0.7.0/
+
 
 ## 20261213
 
@@ -103,6 +124,7 @@
 2. ~ Amber::Site, Amber::Site::Channel, Amber::CurrentPrice: initialize is under private, as in Amber, Amber::Client and Amber::Error.
 3. ~ Amber::VERSION: /0.4.0/0.4.1/
 
+
 ## 20261212
 
 0.4.0: The token is taken by setter or block, a missing one is named, and a failed request raises Amber::Error.
@@ -120,6 +142,7 @@
 11. ~ README.md: + Errors, and the setter and the block.
 12. ~ TODO: - The error of the library's own, and taking arguments as bitget 0.9.0 does; + processing responses by handle_response, with logging.
 13. ~ Amber::VERSION: /0.3.1/0.4.0/
+
 
 ## 20261210
 
@@ -151,6 +174,7 @@
 4. ~ lib/Amber.rb: The date and version lines are gone, the CHANGELOG holding the version.
 5. + CHANGELOG
 
+
 ## 20230617
 
 0.1.0: Sites and current prices are returned as AmberElectric::Site and AmberElectric::CurrentPrice objects, rather than as parsed JSON.
@@ -159,6 +183,7 @@
 2. + AmberElectric::Site::Channel
 3. + AmberElectric::CurrentPrice: .all(client: nil, api_token:, site_id:, nxt: nil, previous: nil, resolution: nil)
 4. ~ AmberElectric#sites, #prices_current: Each returns objects, by way of Site.all and CurrentPrice.all.
+
 
 ## 20230615, 16
 

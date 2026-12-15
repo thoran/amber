@@ -40,6 +40,12 @@ class Amber
       handle_response(response)
     end
 
+    def renewables(state:, nxt: nil, previous: nil, resolution: nil)
+      args = {next: nxt, previous: previous, resolution: resolution}.compact
+      response = get(path: "/state/#{state}/renewables/current", args: args)
+      handle_response(response)
+    end
+
     attr_accessor\
       :api_token,
       :logger

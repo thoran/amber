@@ -55,6 +55,19 @@ describe Amber::Client do
     end
   end
 
+  describe "#renewables" do
+    it "returns the state's renewables as parsed JSON" do
+      stub_renewables
+      _(client.renewables(state: 'vic').collect{|renewable| renewable['renewables']}).must_equal([41.2, 38.6, 35.9])
+    end
+
+    it "passes nxt as next, and previous and resolution as they are" do
+      stub = stub_renewables(query: {'next' => '2', 'previous' => '1', 'resolution' => '30'})
+      client.renewables(state: 'vic', nxt: 2, previous: 1, resolution: 30)
+      assert_requested(stub)
+    end
+  end
+
   describe "#api_token" do
     it "is taken by a setter" do
       stub_sites

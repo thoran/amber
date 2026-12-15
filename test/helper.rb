@@ -60,3 +60,9 @@ def stub_usage(query: {'startDate' => '2023-06-17', 'endDate' => '2023-06-17'}, 
     .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})
     .to_return(body: body)
 end
+
+def stub_renewables(state: 'vic', query: {}, body: fixture('renewables'))
+  stub_request(:get, "https://api.amber.com.au/v1/state/#{state}/renewables/current")
+    .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})
+    .to_return(body: body)
+end

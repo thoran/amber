@@ -51,6 +51,19 @@ describe Amber do
     end
   end
 
+  describe "#renewables" do
+    it "returns the state's renewables as Renewables" do
+      stub_renewables
+      _(amber.renewables(state: 'vic').collect(&:descriptor)).must_equal(%w{ok notGreat worst})
+    end
+
+    it "passes nxt, previous, and resolution on" do
+      stub = stub_renewables(query: {'next' => '2', 'previous' => '1', 'resolution' => '30'})
+      amber.renewables(state: 'vic', nxt: 2, previous: 1, resolution: 30)
+      assert_requested(stub)
+    end
+  end
+
   describe "#api_token" do
     it "is taken by a setter, and used by every request after" do
       stub_sites

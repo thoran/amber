@@ -1,0 +1,32 @@
+[
+  {
+    "type": "ActualRenewable",
+    "date": "2023-06-17",
+    "duration": 30,
+    "startTime": "2023-06-17T09:00:01Z",
+    "endTime": "2023-06-17T09:30:00Z",
+    "nemTime": "2023-06-17T19:30:00+10:00",
+    "renewables": 41.2,
+    "descriptor": "ok"
+  },
+  {
+    "type": "CurrentRenewable",
+    "date": "2023-06-17",
+    "duration": 30,
+    "startTime": "2023-06-17T09:30:01Z",
+    "endTime": "2023-06-17T10:00:00Z",
+    "nemTime": "2023-06-17T20:00:00+10:00",
+    "renewables": 38.6,
+    "descriptor": "notGreat"
+  },
+  {
+    "type": "ForecastRenewable",
+    "date": "2023-06-17",
+    "duration": 30,
+    "startTime": "2023-06-17T10:00:01Z",
+    "endTime": "2023-06-17T10:30:00Z",
+    "nemTime": "2023-06-17T20:30:00+10:00",
+    "renewables": 35.9,
+    "descriptor": "worst"
+  }
+]

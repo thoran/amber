@@ -2,7 +2,7 @@
 
 ## Description
 
-A Ruby API client for Amber (amber.com.au), the electricity retailer: a customer's sites, with their channels, the prices at a site, current or over a range of dates, and its usage over a range of dates, each as an object.
+A Ruby API client for Amber (amber.com.au), the electricity retailer: a customer's sites, with their channels, the prices at a site, current or over a range of dates, its usage over a range of dates, and the renewables in a state's grid, each as an object.
 
 
 ## Installation
@@ -139,6 +139,26 @@ What was used and fed in at a site, on each of its channels, for each interval o
 `start_date:` and `end_date:` are required, and are sent as `startDate` and `endDate`, as Dates or strings. `kwh` is negative for what was fed in, and `quality` is `estimated` where the meter couldn't be read, or `billable`. A `Usage` has a price's fields too, but for `estimate`, `range`, and `advanced_price`.
 
 
+### Renewables
+
+The percentage of renewables in a state's grid, for the current interval, the past ones, and those forecast, in `nsw`, `sa`, `qld`, or `vic`:
+
+```ruby
+  renewables = amber.renewables(state: 'vic')
+  renewable = renewables.first
+  renewable.type        # => "CurrentRenewable"
+  renewable.renewables  # => 38.6
+  renewable.descriptor  # => "notGreat"
+  renewable.start_time  # => #<DateTime: 2023-06-17T09:30:01+00:00>
+```
+
+`descriptor` is `best`, `great`, `ok`, `notGreat`, or `worst`, and `type` is `ActualRenewable`, `CurrentRenewable`, or `ForecastRenewable`. The intervals either side of the current one are asked for with `nxt:` (sent as `next`) and `previous:`, and their length in minutes, 5 or 30, with `resolution:`, the default being 30:
+
+```ruby
+  amber.renewables(state: 'vic', nxt: 2, previous: 1, resolution: 30)
+```
+
+
 ### The client
 
 `Amber::Client` returns the parsed JSON instead:
@@ -149,9 +169,10 @@ What was used and fed in at a site, on each of its channels, for each interval o
   client.prices(site_id: site.id, start_date: '2023-06-11', end_date: '2023-06-17')
   client.prices_current(site_id: site.id)
   client.usage(site_id: site.id, start_date: '2023-06-11', end_date: '2023-06-17')
+  client.renewables(state: 'vic')
 ```
 
-It takes its token in the same three ways as Amber does. `Amber::Site.all`, `Amber::Price.all`, `Amber::CurrentPrice.all`, and `Amber::Usage.all` take either a client, as `client:`, or a token, as `api_token:`.
+It takes its token in the same three ways as Amber does. `Amber::Site.all`, `Amber::Price.all`, `Amber::CurrentPrice.all`, `Amber::Usage.all`, and `Amber::Renewable.all` take either a client, as `client:`, or a token, as `api_token:`.
 
 
 ### Errors
@@ -181,7 +202,7 @@ A client logs when it has somewhere to log to, and not at all when it does not. 
 
 A request is logged with its args and without its headers, the only one being the token. A response is logged as info where it succeeded, and as an error where it did not.
 
-Amber takes no logger, being a convenience over the client: to log, pass a client to `Amber::Site.all`, `Amber::Price.all`, `Amber::CurrentPrice.all`, or `Amber::Usage.all`.
+Amber takes no logger, being a convenience over the client: to log, pass a client to `Amber::Site.all`, `Amber::Price.all`, `Amber::CurrentPrice.all`, `Amber::Usage.all`, or `Amber::Renewable.all`.
 
 
 ### AmberElectric
