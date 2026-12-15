@@ -54,3 +54,9 @@ def stub_prices(query: {}, body: fixture('prices'))
     .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})
     .to_return(body: body)
 end
+
+def stub_usage(query: {'startDate' => '2023-06-17', 'endDate' => '2023-06-17'}, body: fixture('usage'))
+  stub_request(:get, "https://api.amber.com.au/v1/sites/#{site_id}/usage")
+    .with(query: query, headers: {'Authorization' => "Bearer #{api_token}"})
+    .to_return(body: body)
+end

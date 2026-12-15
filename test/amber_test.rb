@@ -38,6 +38,19 @@ describe Amber do
     end
   end
 
+  describe "#usage" do
+    it "returns the usage as a Usage for each interval" do
+      stub_usage
+      _(amber.usage(site_id: site_id, start_date: '2023-06-17', end_date: '2023-06-17').collect(&:kwh)).must_equal([0.82, -0.4])
+    end
+
+    it "passes start_date and end_date on" do
+      stub = stub_usage(query: {'startDate' => '2023-06-11', 'endDate' => '2023-06-17'})
+      amber.usage(site_id: site_id, start_date: Date.new(2023, 6, 11), end_date: Date.new(2023, 6, 17))
+      assert_requested(stub)
+    end
+  end
+
   describe "#api_token" do
     it "is taken by a setter, and used by every request after" do
       stub_sites

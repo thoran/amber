@@ -1,5 +1,24 @@
 # amber/CHANGELOG
 
+## 20261215
+
+0.8.0: + Amber#usage, + Amber::Usage, + Amber::Client#usage, for what was used and fed in at a site over a range of dates.
+
+1. + Amber#usage
+2. + Amber::Usage: .all, .new_from_hash, and the fields of a usage interval, its tariff information being a Price::TariffInformation. Its start_date: and end_date: are required, as the API's are.
+3. + Amber::Client#usage: Takes site_id:, start_date:, and end_date:, sending the dates as startDate and endDate. The deprecated resolution parameter, which the API ignores, isn't taken.
+4. ~ lib/amber.rb: + require_relative 'Amber/Usage'
+5. + test/fixtures/usage.json: An interval used on a general channel, and one fed in on a feed-in channel.
+6. ~ test/helper.rb: + stub_usage
+7. ~ test/amber_test.rb: + tests for #usage
+8. + test/Amber/Usage_test.rb
+9. ~ test/Amber/Client_test.rb: + tests for #usage
+10. ~ README.md: + the Usage at a site section, and usage under The client.
+11. ~ README.md: Setup is given as three numbered ways, the examples are indented, and each section follows two blank lines.
+12. ~ README.md: The description says what Amber is, the Contributing steps take colons, and every list of three or more has a serial comma.
+13. ~ TODO: - Amber::Client#usage
+14. ~ Amber::VERSION: /0.7.0/0.8.0/
+
 ## 20261214
 
 0.7.0: + Amber#prices, + Amber::Price, + Amber::Client#prices, for the prices at a site over a range of dates.

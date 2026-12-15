@@ -34,6 +34,12 @@ class Amber
       handle_response(response)
     end
 
+    def usage(site_id:, start_date:, end_date:)
+      args = {startDate: start_date, endDate: end_date}
+      response = get(path: "/sites/#{site_id}/usage", args: args)
+      handle_response(response)
+    end
+
     attr_accessor\
       :api_token,
       :logger

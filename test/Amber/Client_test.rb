@@ -42,6 +42,19 @@ describe Amber::Client do
     end
   end
 
+  describe "#usage" do
+    it "returns the usage as parsed JSON" do
+      stub_usage
+      _(client.usage(site_id: site_id, start_date: '2023-06-17', end_date: '2023-06-17').collect{|usage| usage['channelIdentifier']}).must_equal(%w{E1 B1})
+    end
+
+    it "passes start_date as startDate and end_date as endDate" do
+      stub = stub_usage(query: {'startDate' => '2023-06-11', 'endDate' => '2023-06-17'})
+      client.usage(site_id: site_id, start_date: Date.new(2023, 6, 11), end_date: '2023-06-17')
+      assert_requested(stub)
+    end
+  end
+
   describe "#api_token" do
     it "is taken by a setter" do
       stub_sites
